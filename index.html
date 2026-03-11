@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Dog Care</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Pet Care</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="about.html">About</a>
+<a href="gallery.html">Gallery</a>
+<a href="games.html">Games</a>
+<a href="food.html">Food</a>
+<a href="tips.html">Tips</a>
+<a href="pricing.html">Pricing</a>
+</nav>
+
+</header>
+
+
+<section class="hero">
+
+<div class="hero-text">
+<h1>Welcome to Dog Care</h1>
+<p>Best care for your lovely dogs 🐶</p>
+
+<button onclick="document.getElementById('contact').scrollIntoView()">
+Explore
+</button>
+
+</div>
+
+</section>
+
+
+<section class="services hidden">
+
+<h2>Our Services</h2>
+
+<div class="cards">
+
+<div class="card">
+<img class="dance" src="images/dog1.jpg" alt="Dog Training">
+<h3>Dog Training</h3>
+<p>Professional training for your dog.</p>
+</div>
+
+<div class="card">
+<img class="dance" src="images/dog2.jpg" alt="Dog Grooming">
+<h3>Dog Grooming</h3>
+<p>Keep your dog clean and healthy.</p>
+</div>
+
+<div class="card">
+<img class="dance" src="images/dog3.jpg" alt="Dog Walking">
+<h3>Dog Walking</h3>
+<p>Daily walks for active dogs.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="activities">
+
+<h2>Daily Dog Activities</h2>
+
+</section>
+
+
+<section id="contact">
+
+<h2>Book an Appointment</h2>
+
+<form onsubmit="bookNow(); return false;">
+
+<input type="text" placeholder="Your Name" required>
+<input type="text" placeholder="Dog Name" required>
+
+<br>
+
+<input type="email" placeholder="Email" required>
+
+<br>
+
+<input type="date" required>
+
+<br>
+
+<select>
+<option>Bathing</option>
+<option>Hair Cut</option>
+<option>Training</option>
+</select>
+
+<br>
+
+<button type="submit">Book Now</button>
+
+<p id="successMsg" style="display:none;color:green;margin-top:10px;">
+Appointment booked successfully 🐶
+</p>
+
+</form>
+
+</section>
+
+
+<footer>
+<p>Dog Care © 2025</p>
+</footer>
+
+
+<script>
+
+function bookNow(){
+document.getElementById("successMsg").style.display="block";
+}
+
+</script>
+
+
+<script>
+
+const observer = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+
+});
+
+});
+
+const hiddenElements = document.querySelectorAll(".hidden");
+hiddenElements.forEach(el => observer.observe(el));
+
+</script>
+
+</body>
+</html>
